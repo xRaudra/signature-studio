@@ -106,8 +106,8 @@ function rows(){
 for(let id of ['add','textAdd'])$(id).onclick=()=>{S.rows.push({title:'New link',link:'',image:id==='add'?'web.png':''});rows();paint()}
 const palettes=[
  ['#242320','#424344','#62605c','#ffffff','#ffffff','#34322f'],
- ['#ffffff','#f5f7fb','#d7dde6','#202835','#214d88','#edf1f7'],
- ['#ffffff','#ffffff','#ffffff','#222935','#25578e','#ffffff']]
+ ['#ffffff','#f5f7fb','#abb5c3','#202835','#214d88','#edf1f7'],
+ ['#ffffff','#ffffff','#929ba8','#222935','#25578e','#ffffff']]
 const keys=['Background','Highlight','Border','Text','Links','IconBar']
 S.theme??=0
 S.colors??=palettes
@@ -127,8 +127,9 @@ function card(stack,remote=false,adaptive=false){
  let line=t=>t?'<div>'+t+'</div>':''
  let bio='<div style="font-size:'+S.heading+'px;font-weight:bold">'+esc(S.full)+(S.verified?'&nbsp;'+img(S.badge,S.heading-2,S.heading-2):'')+'</div>'+line(esc(S.job))+'<div style="padding-top:10px">'+(S.company?line('<b>'+esc(S.company)+'</b>'):'')+(S.email?line(link('mailto:'+S.email,esc(S.email))):'')+(S.web?line(link(S.destination||S.web,esc(S.web))):'')+(S.phone?line(link('tel:'+S.phone,esc(S.phone))):'')+S.rows.filter(r=>!r.image).map(r=>line(link(r.link,esc(r.title)))).join('')+'</div>'
  let plain=S.theme===2
- let trayStyle=plain?'':'border:1px solid '+S.Border+';border-radius:9px;background-color:'+S.IconBar+';'
- let surface=plain?'':'background-color:'+S.Background+';background-image:linear-gradient(145deg,'+S.Highlight+','+S.Background+');border:1px solid '+S.Border+';border-radius:'+S.radius+'px'
+ let outline='border:1px solid '+S.Border+';border-radius:'
+ let trayStyle=outline+'9px;'+(plain?'':'background-color:'+S.IconBar+';')
+ let surface=outline+S.radius+'px;'+(plain?'':'background-color:'+S.Background+';background-image:linear-gradient(145deg,'+S.Highlight+','+S.Background+');')
  let horizontal=stack||S.rows.filter(r=>r.image).length*(S.icon+2*S.gap)>175
  let icons=S.rows.filter(r=>r.image).map(r=>{let w=r.image==='logo.png'?S.icon+6:S.icon;return '<span style="display:'+(horizontal?'inline-block':'block')+';vertical-align:middle;white-space:nowrap">'+link(r.link,'<span style="display:inline-block;padding:'+S.gap+'px">'+img(themed(r.image),w,w,r.title)+'</span>')+'</span>'}).join('')
  let bar=icons?'<div style="display:inline-block;max-width:100%;box-sizing:border-box;text-align:center;white-space:normal;padding:3px;'+trayStyle+'line-height:1">'+icons+'</div>':''
@@ -140,7 +141,7 @@ function invalidate(){revision++;$('copy').disabled=$('htmlFile').disabled=true;
 function paint(){
  Array.from($('themes').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===S.theme))
  $('preview').classList.toggle('plain',S.theme===2)
- for(let k of ['Background','Highlight','Border','IconBar','radius'])$(k).parentNode.hidden=S.theme===2
+ for(let k of ['Background','Highlight','IconBar'])$(k).parentNode.hidden=S.theme===2
  invalidate();let stack=S.layout==='Stacked'||narrow||(S.layout==='Responsive HTML'&&$('preview').clientWidth<480)
  $('preview').innerHTML=card(stack)
  $('downloads').replaceChildren()
