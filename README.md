@@ -6,7 +6,7 @@
 
 Select Dark, Light or Transparent above the preview. All themes have adjustable card and tray outlines. Transparent has no card or tray fill and uses dark icons for light mail backgrounds. Built-in icons adapt automatically. Custom uploads retain their own colors. Long icon trays wrap underneath the contact details.
 
-The [sample images](https://github.com/xRaudra/signature-assets) are already hosted. The default image folder uses GitHub raw URLs. Keep personalized editable copies off this public repository.
+The [sample images](https://github.com/xRaudra/signature-assets) are already hosted. The default image folder uses GitHub Pages URLs. Keep personalized editable copies off this public repository.
 Open index.html locally in a browser. The editor runs offline until you check hosted images.
 
 1. Edit contact details and replace the sample links. The badge is decorative.
