@@ -16,4 +16,4 @@ Open index.html locally in a browser. The editor runs offline until you check ho
 5. Wait for GitHub to serve the uploaded files. Check hosted images and copy for Gmail. Paste into Gmail Settings → General → Signature on desktop. Choose your defaults, save and send a test.
 6. Reopen the editable copy for future updates. Recheck, copy and paste again after changes.
 
-Responsive HTML uses a 480 px breakpoint. Gmail paste uses stacked mode unless Desktop is explicitly selected. Remote images may be blocked. GIF colors and timing vary by client. The first frame includes the whole portrait.
+Responsive HTML uses inline blocks that wrap with the available message width. Gmail copy and HTML download use the same layout. Some clients may alter styling or block remote images.

@@ -6,7 +6,7 @@
 <header><h1>Signature Studio</h1><button id=backup>Save editable copy</button></header>
 <main><aside><small>LIVE PREVIEW</small><nav id="themes" aria-label="Signature background"><button>Dark</button><button>Light</button><button>Transparent</button></nav><div id=preview></div>
 <select id=layout aria-label="Layout"><option>Responsive HTML</option><option>Stacked</option><option>Desktop</option></select>
-<p>Responsive HTML stacks below 480 px. Gmail can strip layout rules, so Copy for Gmail uses the centered stack at every width unless you select Desktop.</p><button id=mobile>Preview mobile</button><button id=gif>Download GIF</button></aside>
+<p>Responsive HTML places the photo beside the details when space allows and stacks them in narrow messages. The icon tray wraps below. Gmail may adjust formatting.</p><button id=mobile>Preview mobile</button><button id=gif>Download GIF</button></aside>
 <article><details open><summary>01　Contact details</summary><div id=contact></div></details>
 <details><summary>02　Portrait & motion</summary><label>Replace photo<input id=photo type=file accept="image/png,image/jpeg,image/webp"></label><div id=motion></div><p id=note></p></details>
 <details><summary>03　Icons & links</summary><p>Replace the sample links. Choose an icon or upload your own square image.</p><div id=items></div><button id=add>＋ Add icon</button><button id=textAdd>＋ Add text link</button></details>
@@ -86,7 +86,7 @@ for(let [k,l] of Object.entries({full:'Full name',job:'Designation',company:'Com
 for(let [k,l] of [['verified','Show verified badge'],['show','Show portrait']])field($('contact'),S,k,l,'checkbox')
 field($('styleFields'),S,'font','Font','select',['Arial','Verdana','Georgia','Tahoma','Trebuchet MS'])
 for(let k of ['Background','Highlight','Border','Text','Links','IconBar'])field($('styleFields'),S,k,k,'color')
-for(let [k,l,min,max] of [['size','Text size',11,20],['heading','Name size',15,30],['icon','Icon size',12,30],['radius','Corner radius',0,28],['gap','Icon spacing',0,14],['width','Mobile card width',240,420],['portraitSize','Photo width',76,160]])field($('styleFields'),S,k,l,'range',[min,max,1])
+for(let [k,l,min,max] of [['size','Text size',11,20],['heading','Name size',15,30],['icon','Icon size',12,30],['radius','Corner radius',0,28],['gap','Icon spacing',0,14],['width','Stacked card width',240,420],['portraitSize','Photo width',76,160]])field($('styleFields'),S,k,l,'range',[min,max,1])
 function regenerate(){clearTimeout(timer);invalidate();timer=setTimeout(()=>{S.gif='portrait-'+Date.now()+'.gif';A[S.gif]=animate(original,S.sample,S);paint()},140)}
 for(let [k,l,min,max,step] of [['speed','Reveal speed ×',0.25,1.5,.05],['pause','Pause in seconds',0,8,.1],['zoom','Zoom %',100,250,1],['panX','Horizontal position',0,100,1],['panY','Vertical position',0,100,1]]){field($('motion'),S,k,l,'range',[min,max,step],regenerate);if(['zoom','panX','panY'].includes(k))$(k).disabled=S.sample}
 $('photo').onchange=e=>upload(e.target,im=>{original=im;S.source=im.src;S.sample=false;for(let k of ['zoom','panX','panY']){$(k).disabled=false;$(k).value=S[k]=k==='zoom'?100:50;$(k).dispatchEvent(new Event('input'))}})
@@ -118,10 +118,9 @@ Array.from($('themes').children).forEach((button,i)=>button.onclick=()=>{
 })
 function themed(k){return S.theme&&/^(web|instagram|linkedin|youtube)\.png$/.test(k)?k.replace('.png','-ink.png'):k}
 function used(){return [...new Set([S.show&&S.gif,S.verified&&S.badge,...S.rows.map(r=>themed(r.image))].filter(Boolean))]}
-const rules='<style>@media(max-width:480px){.sigWide{display:none!important}.sigSmall{display:table!important;max-height:none!important;overflow:visible!important}}</style>'
-function card(stack,remote=false,adaptive=false){
+function card(stack,remote=false,fluid=false){
  let src=k=>remote?esc(new URL(k,S.host).href):A[k]
- let img=(k,w,h,alt='')=>'<img alt="'+esc(alt)+'" src="'+src(k)+'" width="'+w+'" height="'+h+'" style="vertical-align:middle;border:0">'
+ let img=(k,w,h,alt='')=>'<img alt="'+esc(alt)+'" src="'+src(k)+'" width="'+w+'" height="'+h+'" style="vertical-align:middle;border:0;width:'+w+'px;height:'+h+'px;font-size:10px">'
  let link=(u,t)=>u?'<a style="text-decoration:none;color:'+S.Links+'" href="'+esc(url(u))+'">'+t+'</a>':t
  let pic=S.show?link(S.photoLink,img(S.gif,S.portraitSize,Math.round(S.portraitSize*14/13))):''
  let line=t=>t?'<div>'+t+'</div>':''
@@ -130,20 +129,24 @@ function card(stack,remote=false,adaptive=false){
  let outline='border:1px solid '+S.Border+';border-radius:'
  let trayStyle=outline+'9px;'+(plain?'':'background-color:'+S.IconBar+';')
  let surface=outline+S.radius+'px;'+(plain?'':'background-color:'+S.Background+';background-image:linear-gradient(145deg,'+S.Highlight+','+S.Background+');')
- let horizontal=stack||S.rows.filter(r=>r.image).length*(S.icon+2*S.gap)>175
- let icons=S.rows.filter(r=>r.image).map(r=>{let w=r.image==='logo.png'?S.icon+6:S.icon;return '<span style="display:'+(horizontal?'inline-block':'block')+';vertical-align:middle;white-space:nowrap">'+link(r.link,'<span style="display:inline-block;padding:'+S.gap+'px">'+img(themed(r.image),w,w,r.title)+'</span>')+'</span>'}).join('')
+ let horizontal=fluid||stack||S.rows.filter(r=>r.image).length*(S.icon+2*S.gap)>175
+ let icons=S.rows.filter(r=>r.image).map(r=>{let w=r.image==='logo.png'?S.icon+6:S.icon;return '<span style="display:'+(horizontal?'inline-block':'block')+';vertical-align:middle;white-space:nowrap">'+link(r.link,'<span style="display:inline-block;width:'+w+'px;height:'+w+'px;box-sizing:content-box;overflow:hidden;vertical-align:middle;padding:'+S.gap+'px">'+img(themed(r.image),w,w,r.title)+'</span>')+'</span>'}).join('')
  let bar=icons?'<div style="display:inline-block;max-width:100%;box-sizing:border-box;text-align:center;white-space:normal;padding:3px;'+trayStyle+'line-height:1">'+icons+'</div>':''
  let cell=(v,align='center')=>v?'<td align="'+align+'" style="padding:7px;color:'+S.Text+';font:'+S.size+'px/1.4 '+S.font+',sans-serif;overflow-wrap:anywhere">'+v+'</td>':''
  let inner=stack?[pic,bio,bar].filter(Boolean).map(t=>'<tr>'+cell(t)+'</tr>').join(''):horizontal?'<tr>'+cell(bio,'left')+cell(pic)+'</tr><tr><td colspan="2" align="center" style="padding:7px">'+bar+'</td></tr>':'<tr>'+cell(bar)+cell(bio,'left')+cell(pic)+'</tr>'
- return '<table role="presentation" '+(adaptive?'class="'+(stack?'sigSmall':'sigWide')+'" ':'')+'width="100%" cellpadding="0" cellspacing="0" '+(plain?'':'bgcolor="'+S.Background+'"')+' style="'+(adaptive&&stack?'display:none;max-height:0;overflow:hidden;mso-hide:all;':'')+'width:100%;max-width:'+(stack?S.width:460)+'px;padding:9px;'+surface+'">'+inner+'</table>'
+ if(fluid){
+  const column=(content,width)=>'<div style="display:inline-block;vertical-align:middle;max-width:100%;width:'+width+'px;text-align:center;overflow-wrap:anywhere">'+content+'</div>'
+  const body=(pic?column(pic,Math.max(160,S.portraitSize+12)):'')+column('<div style="padding:8px 0">'+bio+'</div>',234)
+  inner='<tr>'+cell(body+(bar?'<div style="margin-top:10px;line-height:0">'+bar+'</div>':''))+'</tr>'
+ }
+ return '<table role="presentation" '+'width="100%" cellpadding="0" cellspacing="0" '+(plain?'':'bgcolor="'+S.Background+'"')+' style="'+'width:100%;max-width:'+(stack?S.width:460)+'px;padding:9px;'+surface+'">'+inner+'</table>'
 }
 function invalidate(){revision++;$('copy').disabled=$('htmlFile').disabled=true;$('feedback').textContent='Check images after uploading.'}
 function paint(){
  Array.from($('themes').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===S.theme))
  $('preview').classList.toggle('plain',S.theme===2)
  for(let k of ['Background','Highlight','IconBar'])$(k).parentNode.hidden=S.theme===2
- invalidate();let stack=S.layout==='Stacked'||narrow||(S.layout==='Responsive HTML'&&$('preview').clientWidth<480)
- $('preview').innerHTML=card(stack)
+ invalidate();previewCard()
  $('downloads').replaceChildren()
  used().forEach(k=>{let b=document.createElement('button');b.textContent=k;b.onclick=()=>save(k,A[k]);$('downloads').append(b)})
 }
@@ -159,13 +162,13 @@ $('check').onclick=async()=>{
  $('feedback').textContent='Checking public files…'
  await Promise.all(used().map(async k=>{let i=new Image();i.src=new URL(k,S.host);try{await i.decode()}catch{throw Error('Could not load '+k+'. Check the filename and public folder.')}}))
  if(n!==revision)return
- let len=card(S.layout!=='Desktop',true).length
+ let len=renderSignature(true).length
  $('feedback').textContent=len+' HTML characters. '+(len>=10000?'Shorten links or remove extra icons to copy.':'Images loaded. Ready to copy.')
  $('copy').disabled=len>=10000;$('htmlFile').disabled=false
  }catch(e){if(n===revision)$('feedback').textContent=e.message}
 }
-$('htmlFile').onclick=()=>file('signature.html','<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">'+(S.layout==='Responsive HTML'?rules+card(false,true,true)+card(true,true,true):card(S.layout==='Stacked',true)))
-$('copy').onclick=()=>{let handle=e=>{e.preventDefault();e.clipboardData.setData('text/html',card(S.layout!=='Desktop',true));e.clipboardData.setData('text/plain',$('preview').innerText)};document.addEventListener('copy',handle);let ok=document.execCommand('copy');document.removeEventListener('copy',handle);$('feedback').textContent=ok?'Copied. Paste into Gmail and save changes.':'Copy blocked. Download the stacked HTML and copy the rendered signature.'}
+$('htmlFile').onclick=()=>file('signature.html','<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">'+renderSignature(true))
+$('copy').onclick=()=>{let handle=e=>{e.preventDefault();e.clipboardData.setData('text/html',renderSignature(true));e.clipboardData.setData('text/plain',$('preview').innerText)};document.addEventListener('copy',handle);let ok=document.execCommand('copy');document.removeEventListener('copy',handle);$('feedback').textContent=ok?'Copied. Paste into Gmail and save changes.':'Copy blocked. Download the stacked HTML and copy the rendered signature.'}
 $('backup').onclick=()=>{
  let root=document.documentElement.cloneNode(true)
  for(let id of ['preview','downloads','contact','items','styleFields','motion'])root.querySelector('#'+id).replaceChildren()
@@ -175,5 +178,9 @@ $('backup').onclick=()=>{
 }
 original.onload=()=>{if(!A[S.gif])A[S.gif]=animate(original,S.sample,S);paint()}
 original.src=S.source
-rows();window.onresize=()=>{let stack=S.layout==="Stacked"||narrow||(S.layout==="Responsive HTML"&&$("preview").clientWidth<480);$("preview").innerHTML=card(stack)}
+function renderSignature(remote){return card(S.layout==='Stacked',remote,S.layout==='Responsive HTML')}
+function previewCard(){
+ $('preview').innerHTML=narrow?'<div style="width:320px;max-width:100%">'+(S.layout==='Desktop'?card(true):renderSignature(false))+'</div>':renderSignature(false)
+}
+rows()
 </script></html>
