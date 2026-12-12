@@ -1,11 +1,19 @@
 # Signature Studio
+
+[Download the latest editor ZIP](https://github.com/xRaudra/signature-studio/archive/refs/heads/main.zip) and extract it. Open index.html locally.
+
+![Dark, light and transparent mobile layouts](variants.png)
+
+Select Dark, Light or Transparent above the preview. Transparent has no card or tray fill and uses dark icons for light mail backgrounds. Built-in icons adapt automatically. Custom uploads retain their own colors. Long icon trays wrap underneath the contact details.
+
+The [sample images](https://github.com/xRaudra/signature-assets) are already hosted. The default image folder uses GitHub raw URLs. Keep personalized editable copies off this public repository.
 Open index.html locally in a browser. The editor runs offline until you check hosted images.
 
 1. Edit contact details and replace the sample links. The badge is decorative.
 2. Upload your portrait. Adjust zoom, position, reveal speed and pause. Use an original larger than 390 × 420 pixels. The sample has lower resolution.
 3. Add, reorder or remove icons. Use transparent square images. Style the signature and save an editable copy privately. It contains your source photo.
 4. In Publish & copy, download changed assets. Upload only the exported images to the public signature-assets repository root. Keep versioned names unchanged so previously sent emails retain their images.
-5. Wait for Pages deployment. Check hosted images and copy for Gmail. Paste into Gmail Settings → General → Signature on desktop. Choose your defaults, save and send a test.
+5. Wait for GitHub to serve the uploaded files. Check hosted images and copy for Gmail. Paste into Gmail Settings → General → Signature on desktop. Choose your defaults, save and send a test.
 6. Reopen the editable copy for future updates. Recheck, copy and paste again after changes.
 
 Responsive HTML uses a 480 px breakpoint. Gmail paste uses stacked mode unless Desktop is explicitly selected. Remote images may be blocked. GIF colors and timing vary by client. The first frame includes the whole portrait.
