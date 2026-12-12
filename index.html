@@ -6,7 +6,7 @@
 <header><h1>Signature Studio</h1><button id=backup>Save editable copy</button></header>
 <main><aside><small>LIVE PREVIEW</small><nav id="themes" aria-label="Signature background"><button>Dark</button><button>Light</button><button>Transparent</button></nav><div id=preview></div>
 <select id=layout aria-label="Layout"><option>Responsive HTML</option><option>Stacked</option><option>Desktop</option></select>
-<p>Responsive HTML places the photo beside the details when space allows and stacks them in narrow messages. The icon tray wraps below. Gmail may adjust formatting.</p><button id=mobile>Preview mobile</button><button id=gif>Download GIF</button><p id="guide" role="status">Use Publish & copy for Gmail. The preview contains local images.</p></aside>
+<p>Responsive HTML places the photo beside the details when space allows and stacks them in narrow messages. The icon tray wraps below. Gmail may adjust formatting.</p><button id=mobile>Preview mobile</button><button id=gif>Download GIF</button><p id="guide" role="status">Use Publish & copy for Gmail. The preview contains local images.</p><details><summary>Plain text test</summary><p>Copies your name, role, company, email and phone. No HTML, images or website links. Your full design stays unchanged.</p><pre id="simple" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre><button id="plainCopy">Copy text only</button><p id="plainStatus" role="status"></p></details></aside>
 <article><details><summary>Restore editable copy</summary><label>Choose your saved Studio HTML file<input id=restore type=file accept=".html"></label><p>Loads your saved design locally and clears sample icon destinations. Check links before copying.</p></details><details open><summary>01　Contact details</summary><div id=contact></div></details>
 <details><summary>02　Portrait & motion</summary><label>Replace photo<input id=photo type=file accept="image/png,image/jpeg,image/webp"></label><div id=motion></div><p id=note></p></details>
 <details><summary>03　Icons & links</summary><p>Blank destinations keep the icons visible without adding a link. Use full URLs for your own profiles. Choose an icon or upload your own square image.</p><div id=items></div><button id=add>＋ Add icon</button><button id=textAdd>＋ Add text link</button></details>
@@ -144,9 +144,14 @@ function card(stack,remote=false,fluid=false){
 $('eml').onchange=async e=>{
  const f=e.target.files[0];if(!f)return
  const raw=(await f.text()).replace(/\r?\n[ \t]+/g,' ')
+ const decoded=raw.replace(/=\r?\n/g,'').replace(/=3D/gi,'=')
+ const sources=Array.from(decoded.matchAll(/<img\b[^>]*?\bsrc\s*=\s*["']?([^\s"'<>]+)/gi),m=>m[1])
+ const count=pattern=>sources.filter(u=>pattern.test(u)).length
+ const info=sources.length?' Readable HTML references — '+count(/^https:\/\//i)+' HTTPS, '+count(/^cid:/i)+' inline IDs, '+count(/^data:/i)+' embedded data.':' No readable HTML image references found. Encoded messages may need manual inspection.'
  const parts=raw.split(/^--[^\r\n]+\r?$/m).map(part=>part.trimStart().split(/\r?\n\r?\n/,1)[0]).filter(h=>/^content-type:\s*image\//im.test(h))
  const attached=parts.filter(h=>/^content-disposition:\s*attachment/im.test(h)).length
  $('report').textContent=parts.length?parts.length+' image parts detected, including '+attached+' explicitly marked as attachments. Inline images can also appear as files. Compare the sent and received copies.':'No image MIME parts detected by this basic check. Remote images can still be blocked.'
+ $('report').textContent+=info
  e.target.value=''
 }
 function invalidate(){revision++;$('guide').textContent='Use Publish & copy for Gmail. The preview contains local images.';$('copy').disabled=$('htmlFile').disabled=true;$('feedback').textContent='Check images after uploading.'}
@@ -209,7 +214,7 @@ $('copy').onclick=()=>{
 }
 $('backup').onclick=()=>{
  let root=document.documentElement.cloneNode(true)
- for(let id of ['preview','downloads','contact','items','styleFields','motion'])root.querySelector('#'+id).replaceChildren()
+ for(let id of ['simple','report','plainStatus','preview','downloads','contact','items','styleFields','motion'])root.querySelector('#'+id).replaceChildren()
  let state={...S,host:$('host').value,assets:Object.fromEntries(Object.entries(A).filter(([k])=>!k.endsWith('.gif')||k===S.gif))}
  root.querySelector('#project').textContent=JSON.stringify(state).replaceAll('<','\\u003c')
  file('my-signature-studio.html','<!doctype html>'+root.outerHTML)
@@ -245,7 +250,15 @@ $('restore').onchange=async e=>{
 original.onload=()=>{if(!A[S.gif])A[S.gif]=animate(original,S.sample,S);paint()}
 original.src=S.source
 function renderSignature(remote){return card(S.layout==='Stacked',remote,S.layout==='Responsive HTML')}
+function plainText(){return [S.full,S.job,S.company,S.email,S.phone].filter(Boolean).join('\n')}
+$('plainCopy').onclick=async()=>{
+ const value=plainText()
+ try{await navigator.clipboard.writeText(value);$('plainStatus').textContent='Text copied. In a new draft choose No signature, then paste.'}
+ catch{const field=document.createElement('textarea');field.value=value;document.body.append(field);field.select();const success=document.execCommand('copy');field.remove();$('plainStatus').textContent=success?'Text copied.':'Select the text above and copy it manually.'}
+}
 function previewCard(){
+ $('simple').textContent=plainText()
+ $('plainStatus').textContent=''
  $('preview').innerHTML=narrow?'<div style="width:320px;max-width:100%">'+(S.layout==='Desktop'?card(true):renderSignature(false))+'</div>':renderSignature(false)
 }
 rows()
