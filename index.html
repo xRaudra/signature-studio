@@ -172,9 +172,22 @@ input,select{font-size:16px}
 #contact .subsocial :is(button,select){margin:0 0 0 auto;width:auto;flex:none;font-size:13px;white-space:nowrap;border-radius:11px}
 @container(max-width:390px){#moreText span{display:none}#contact .subsocial{font-size:15px;gap:6px}}
 @container(max-width:285px){#contact .subsocial i{display:none}}
+#brandBox{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:22px}
+.brandTools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brandTools label{margin-right:auto}
+.brandTools button{margin:0}
+#brandSample{width:48px;height:48px;padding:5px;border-radius:11px;border:1px solid var(--line);object-fit:contain}
+#brandColor{width:36px;margin:0;cursor:pointer}
+#brandClear[aria-pressed=true]{color:#135dc8;background:#edf6ff;border-color:#93c5fd}
 </style>
 <main><article><div class="rail"><div class="brand"><b>ϟ</b><div>Signature<small>STUDIO</small></div><a class="jump" href="#mailView">Preview ↓</a></div><nav id="steps" role="tablist" aria-label="Signature steps"><button role="tab" id="step0" aria-controls="panel0"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M6 15q3-4 6 0 M9 8a2 2 0 1 0 .01 0 M15 9h3m-3 4h3"/></svg>Contact details</button><button role="tab" id="step1" aria-controls="panel1"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M3 17l6-6 4 4 3-3 5 5 M15 8h1"/></svg>Portrait & motion</button><button role="tab" id="step2" aria-controls="panel2"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11l8-5M8 13l8 5M5 9a3 3 0 1 0 .01 0M18 2a3 3 0 1 0 .01 0M18 16a3 3 0 1 0 .01 0"/></svg>Social</button><button role="tab" id="step3" aria-controls="panel3"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h8m4 0h4M4 17h4m4 0h8 M12 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0 M8 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg>Style & badge</button><button role="tab" id="step4" aria-controls="panel4"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8h12v13H8z M4 16V3h12"/></svg>Publish & copy</button></nav></div>
 <div id="fields"><section role="tabpanel" id="panel0" aria-labelledby="step0" hidden><div class="contactHead"><h2 class="heading"><i><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M6 15q3-4 6 0 M9 8a2 2 0 1 0 .01 0 M15 9h3m-3 4h3"/></svg></i>Add Contact Details</h2><div id="visibilityOptions"></div></div><div id=contact></div></section><section role="tabpanel" id="panel1" aria-labelledby="step1" hidden><h2 class="heading"><i><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M3 17l6-6 4 4 3-3 5 5 M15 8h1"/></svg></i>Portrait & motion</h2><div class="photoBox"><img id="portraitSample" alt="Current portrait"></div><label>Replace photo<input id=photo type=file accept="image/png,image/jpeg,image/webp"></label><div id=motion></div><button id=rebuild>Apply six-bar mask</button><button id=gif>Download GIF</button><p id=note></p></section><section role="tabpanel" id="panel2" aria-labelledby="step2" hidden><h2 class="heading"><i><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11l8-5M8 13l8 5M5 9a3 3 0 1 0 .01 0M18 2a3 3 0 1 0 .01 0M18 16a3 3 0 1 0 .01 0"/></svg></i>Add Social Profiles</h2>
+<div class="subsocial"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m4 18 5-5 3 3 5-6 4 5"/></svg></i>Brand Link</div>
+<div id="brandBox">
+<div class="brandTools"><img id="brandSample" alt="Brand logo"><input hidden id="brandFile" type="file" accept="image/png,image/jpeg,image/webp"><button id="brandUpload">Upload logo</button><button id="brandRemove">Remove</button></div>
+<label>Website link<input id="brandUrl" type="url" placeholder="https://example.com"></label>
+<div class="brandTools"><label for="brandColor">Logo background</label><input id="brandColor" type="color"><button id="brandClear">Transparent</button></div>
+</div>
 <div class="subsocial"><i id="socialMark"></i>Social Icons</div>
 <label class="setting">Verified Badge <img id="badgeSample" width="16" height="16" alt=""><input type="checkbox" role="switch" id="socialBadge"></label>
 <label class="setting">Icon Animation<input type="checkbox" role="switch" id="pulse"></label>
@@ -470,6 +483,7 @@ const baseIcons=['logo','web','instagram','linkedin','youtube']
 const socialURL='https://xraudra.github.io/signature-studio/social/line/'
 function assetURL(k){if(k==="portrait-six.gif")return "https://xraudra.github.io/signature-studio/portrait-six.gif";return new URL(k,k.startsWith('social-')?socialURL:S.host).href}
 function preferences(data){
+ S.brandColor=/^#[0-9a-f]{6}$/i.test(data.brandColor)?data.brandColor:''
  S.design=[0,1,2,3].includes(data.design)?data.design:3
  S.pulse=data.pulse===true
  S.iconSize=['Small','Large'].includes(data.iconSize)?data.iconSize:'Normal'
@@ -500,13 +514,47 @@ for(const [i,title] of ['Soft','Outlined','Solid','Plain'].entries()){
  $('designs').append(b)
 }
 const removed=new Map()
+function brandRow(){
+ return S.rows.find(r=>r.brand&&r.image)||S.rows.find(r=>r.image&&(r.image==='logo.png'||r.title.toLowerCase()==='logo'))
+}
+function ensureBrand(){
+ let r=brandRow()
+ if(!r){
+  r={title:'Logo',link:'',image:'logo.png',brand:true}
+  S.rows.unshift(r)
+ }
+ r.brand=true
+ return r
+}
+function refreshBrand(){
+ const r=brandRow()
+ $('brandSample').hidden=$('brandRemove').hidden=!r
+ if(r)$('brandSample').src=A[r.image]||''
+ else $('brandSample').removeAttribute('src')
+ $('brandSample').style.backgroundColor=S.brandColor||'transparent'
+ if(document.activeElement!==$('brandUrl'))$('brandUrl').value=r?.link||''
+ $('brandColor').value=S.brandColor||'#ffffff'
+ $('brandClear').setAttribute('aria-pressed',!S.brandColor)
+}
+$('brandUpload').onclick=()=>$('brandFile').click()
+$('brandFile').onchange=e=>{
+ upload(e.target,im=>{ensureBrand().image=square(im);rows();paint()})
+ e.target.value=''
+}
+$('brandRemove').onclick=()=>{S.rows.splice(S.rows.indexOf(brandRow()),1);rows();paint()}
+$('brandUrl').oninput=e=>{
+ const r=ensureBrand();r.link=e.target.value.trim()
+ rows();paint()
+}
+$('brandColor').oninput=e=>{S.brandColor=e.target.value;paint()}
+$('brandClear').onclick=()=>{S.brandColor='';paint()}
 function library(){
  $('library').replaceChildren()
  for(const title of catalog){
   const key=title.toLowerCase(),image=key+'.png'
   if(!key.includes($('findIcon').value.trim().toLowerCase()))continue
-  const index=S.rows.findIndex(r=>r.image===image)
-  const b=tile(title,A[key==='logo'?image:glyph(key)],()=>{
+  const index=key==='logo'?S.rows.indexOf(brandRow()):S.rows.findIndex(r=>r.image===image)
+  const b=tile(title,A[key==='logo'?(brandRow()?.image||image):glyph(key)],()=>{
    if(index>=0)removed.set(key,S.rows.splice(index,1)[0])
    else S.rows.push(removed.get(key)||{title,image,link:''})
    rows();paint()
@@ -640,8 +688,9 @@ function card(stack,remote=false,fluid=false){
  let surface=outline+S.radius+'px;'+(plain?'':'background-color:'+S.Background+';background-image:linear-gradient(145deg,'+S.Highlight+','+S.Background+');')
  let links=S.rows.filter(r=>r.image)
  let icons=links.map(r=>{
-  let n=r.image==='logo.png'||r.title.toLowerCase()==='logo'?26:({Small:13,Normal:18,Large:22})[S.iconSize]
+  let n=r===brandRow()||r.image==='logo.png'||r.title.toLowerCase()==='logo'?26:({Small:13,Normal:18,Large:22})[S.iconSize]
   let mark=img(socialAsset(r.image),n,n,r.title)
+  if(r===brandRow()&&S.brandColor)mark='<span style="display:inline-block;vertical-align:middle;background-color:'+S.brandColor+';border-radius:6px;padding:2px;line-height:0">'+mark+'</span>'
   if(n!==26&&S.design!==3)mark='<span style="display:inline-block;vertical-align:middle;width:24px;height:24px;line-height:24px;border-radius:4px;'+['background:#eee','border:1px solid #111;background:#fff','background:#111'][S.design]+'">'+mark+'</span>'
   return '<span style="display:inline-block;vertical-align:middle;width:31px;height:31px;line-height:31px;font-size:0;text-align:center">'+link(r.link,mark)+'</span>'
  }).join('')
@@ -660,6 +709,7 @@ function card(stack,remote=false,fluid=false){
 }
 function invalidate(){revision++;$('guide').textContent='Use Publish & copy for Gmail. The preview contains local images.';$('copy').disabled=$('htmlFile').disabled=true;$('feedback').textContent='Check images after uploading.'}
 function paint(){
+ refreshBrand()
  $('font').style.fontFamily=fonts[S.font]
  const visible=S.info.filter(r=>!r.removed).sort((a,b)=>Number(channels.includes(a.key)||a.key==='extra')-Number(channels.includes(b.key)||b.key==='extra'))
  document.querySelectorAll('.formatTools input').forEach((el,i)=>{
@@ -730,6 +780,7 @@ $('copy').onclick=()=>{
 }
 $('backup').onclick=()=>{
  let root=document.documentElement.cloneNode(true)
+ root.querySelector('#brandSample').removeAttribute('src')
  root.querySelector('#portraitSample').removeAttribute('src')
  root.querySelector('#syncStatus').textContent=''
  root.querySelector('#auto').removeAttribute('checked')
@@ -746,7 +797,7 @@ $('restore').onchange=async e=>{
   const allowed=/^[a-z0-9_-]+\.(png|gif)$/i
   const images=Object.entries(data.assets).filter(([k,v])=>allowed.test(k)&&/^data:image\/(gif|png);base64,[a-z0-9+/=]+$/i.test(v))
   if(!images.some(([k])=>k===data.gif))throw Error()
-  const restored=data.rows.map(r=>({title:String(r.title),image:allowed.test(r.image)?r.image:'',link:/^(https?:\/\/)?(www\.)?(mirra\.co|instagram\.com|youtube\.com|linkedin\.com)\/?$/i.test(r.link)?'':String(r.link||'')}))
+  const restored=data.rows.map(r=>({brand:r.brand===true,title:String(r.title),image:allowed.test(r.image)?r.image:'',link:/^(https?:\/\/)?(www\.)?(mirra\.co|instagram\.com|youtube\.com|linkedin\.com)\/?$/i.test(r.link)?'':String(r.link||'')}))
   const im=new Image();im.src=data.source;await im.decode()
   clearTimeout(timer);original=im
   Object.assign(A,Object.fromEntries(images))
