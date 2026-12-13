@@ -6,15 +6,15 @@
 .actions{display:flex;gap:6px;align-items:center}.actions button{margin:0;padding:10px 15px}
 main{display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);align-items:start}article,aside{width:100%}
 #steps{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:0 0 12px;scrollbar-width:thin}
-#steps button{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:999px;margin:0;padding:8px 10px;white-space:nowrap}
-#steps span{font-size:12px;color:#4654ad;background:#edf0ff;border-radius:50%;line-height:26px;width:26px}
+#steps button{flex:0 0 auto;width:max-content;font-size:12px;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:999px;margin:0;padding:4px 9px 4px 5px;white-space:nowrap}
+#steps span{font-size:10px;color:#4654ad;background:#edf0ff;border-radius:50%;line-height:18px;width:18px}
 #steps [aria-selected=true]{background:#4254d2;color:white;border-color:#4254d2}
 #steps button:focus-visible{outline:2px solid #222b70;outline-offset:-3px}
 section{border:1px solid #dce0ec;background:white;border-radius:16px;padding:20px;margin-bottom:12px}h2{font-size:18px;letter-spacing:-.4px;margin:0 0 14px}
 #contact{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}#contact label{min-width:0}
-@media(max-width:900px){main{display:flex;flex-direction:column;gap:10px}aside{order:-1;margin:0}#steps{width:100%;position:sticky;top:0;padding:10px 0;background:#f5f6fa;z-index:2}header{flex-wrap:wrap;gap:10px;margin:16px auto}#steps button{font-size:13px;padding:8px 12px}}
+@media(max-width:900px){main{display:flex;flex-direction:column;gap:10px}aside{order:-1;margin:0}#steps{width:100%;position:sticky;top:0;padding:10px 0;background:#f5f6fa;z-index:2}header{flex-wrap:wrap;gap:10px;margin:16px auto}}
 @media(max-width:520px){#contact{display:block}.actions button{padding:8px 10px}section{padding:14px}}
-@media(min-width:901px){#steps{flex-wrap:wrap}#steps button{font-size:13px;padding:7px 8px}#steps span{width:23px;line-height:23px;font-size:11px}}
+@media(min-width:901px){#steps{flex-wrap:wrap}}
 @media(min-width:1050px){main{grid-template-columns:minmax(0,49fr) minmax(0,51fr)}}
 </style>
 <header><h1>Signature Studio</h1><div class="actions"><input id=restore type=file accept=".html" hidden><button id="openFile" title="Open a saved editable Studio HTML file">Upload</button><button class="primary" id=backup>Save editable copy</button></div></header>
