@@ -127,6 +127,12 @@ input,select{font-size:16px}
 #items details{padding:10px;margin-top:-6px}
 #items summary{font-size:13px}
 @media(max-width:380px){#designs{gap:4px}.picker{padding-inline:8px}}
+.profile{padding-left:3px;gap:6px}
+.profile .grip{touch-action:none;cursor:grab;color:#71819a;display:grid;place-items:center;width:28px;flex:none}
+.profile.dragging{border-color:#307fff;background:#eaf4ff}
+.dragging .grip{cursor:grabbing;color:#175aff}
+.beforeDrop{box-shadow:0 -3px #207bff}
+.afterDrop{box-shadow:0 3px #207bff}
 </style>
 <main><article><div class="rail"><div class="brand"><b>ϟ</b><div>Signature<small>STUDIO</small></div><a class="jump" href="#mailView">Preview ↓</a></div><nav id="steps" role="tablist" aria-label="Signature steps"><button role="tab" id="step0" aria-controls="panel0"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M6 15q3-4 6 0 M9 8a2 2 0 1 0 .01 0 M15 9h3m-3 4h3"/></svg>Contact details</button><button role="tab" id="step1" aria-controls="panel1"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M3 17l6-6 4 4 3-3 5 5 M15 8h1"/></svg>Portrait & motion</button><button role="tab" id="step2" aria-controls="panel2"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11l8-5M8 13l8 5M5 9a3 3 0 1 0 .01 0M18 2a3 3 0 1 0 .01 0M18 16a3 3 0 1 0 .01 0"/></svg>Social</button><button role="tab" id="step3" aria-controls="panel3"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h8m4 0h4M4 17h4m4 0h8 M12 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0 M8 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg>Style & badge</button><button role="tab" id="step4" aria-controls="panel4"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8h12v13H8z M4 16V3h12"/></svg>Publish & copy</button></nav></div>
 <div id="fields"><section role="tabpanel" id="panel0" aria-labelledby="step0" hidden><div class="contactHead"><h2 class="heading"><i><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M6 15q3-4 6 0 M9 8a2 2 0 1 0 .01 0 M15 9h3m-3 4h3"/></svg></i>Contact details</h2><div id="visibilityOptions"></div></div><div id=contact></div></section><section role="tabpanel" id="panel1" aria-labelledby="step1" hidden><h2 class="heading"><i><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M3 17l6-6 4 4 3-3 5 5 M15 8h1"/></svg></i>Portrait & motion</h2><div class="photoBox"><img id="portraitSample" alt="Current portrait"></div><label>Replace photo<input id=photo type=file accept="image/png,image/jpeg,image/webp"></label><div id=motion></div><button id=gif>Download GIF</button><p id=note></p></section><section role="tabpanel" id="panel2" aria-labelledby="step2" hidden><h2 class="heading"><i><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11l8-5M8 13l8 5M5 9a3 3 0 1 0 .01 0M18 2a3 3 0 1 0 .01 0M18 16a3 3 0 1 0 .01 0"/></svg></i>Add Social Profiles</h2>
@@ -353,12 +359,64 @@ function library(){
  if(!$('library').childElementCount)$('library').textContent='No matching icons'
 }
 $('findIcon').oninput=library
+function dragHandle(row,index){
+ const handle=document.createElement('button')
+ handle.className='grip'
+ handle.title='Drag to reorder or use the up and down arrow keys'
+ handle.setAttribute('aria-label','Reorder '+row.title)
+ handle.innerHTML='<svg width="12" height="18" aria-hidden="true" fill="currentColor">'+[3,9,15].map(y=>[3,9].map(x=>'<circle cx="'+x+'" cy="'+y+'" r="1.5"/>').join('')).join('')+'</svg>'
+ function move(target){
+  if(target===index||target<0||target>=S.rows.length||S.rows[index]!==row)return
+  S.rows.splice(index,1);S.rows.splice(target,0,row)
+  rows();paint()
+  const next=$('items').querySelectorAll('.grip')[target]
+  next.focus({preventScroll:true});next.scrollIntoView({block:'nearest'})
+ }
+ handle.onkeydown=e=>{
+  if(!['ArrowUp','ArrowDown'].includes(e.key))return
+  e.preventDefault();move(index+(e.key==='ArrowUp'?-1:1))
+ }
+ handle.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return
+  handle.setPointerCapture(e.pointerId)
+  const list=[...$('items').querySelectorAll('.profile')],active=list[index]
+  const scroller=[$('fields'),document.querySelector('article')].find(el=>getComputedStyle(el).overflowY==='auto'&&el.scrollHeight>el.clientHeight)
+  let y=e.clientY,target=index,frame
+  active.classList.add('dragging')
+  function update(){
+   const bounds=scroller?scroller.getBoundingClientRect():{top:0,bottom:innerHeight}
+   const dy=y<bounds.top+36?-8:y>bounds.bottom-36?8:0
+   if(dy)(scroller||window).scrollBy(0,dy)
+   list[target].classList.remove('beforeDrop','afterDrop')
+   target=0
+   list.forEach((el,i)=>{
+    const rect=el.getBoundingClientRect()
+    if(i!==index&&y>=rect.top+rect.height/2)target++
+   })
+   if(target!==index)list[target].classList.add(target<index?'beforeDrop':'afterDrop')
+   if(dy)frame=requestAnimationFrame(update)
+  }
+  handle.onpointermove=p=>{
+   if(p.pointerId!==e.pointerId)return
+   y=p.clientY;cancelAnimationFrame(frame);update()
+  }
+  handle.onpointerup=handle.onlostpointercapture=handle.onpointercancel=p=>{
+   if(p.pointerId!==e.pointerId)return
+   cancelAnimationFrame(frame)
+   handle.onpointermove=handle.onpointerup=handle.onlostpointercapture=handle.onpointercancel=null
+   active.classList.remove('dragging')
+   list[target].classList.remove('beforeDrop','afterDrop')
+   if(p.type==='pointerup')move(target)
+  }
+ }
+ return handle
+}
 function rows(){
  library()
  $('items').replaceChildren()
  S.rows.forEach((r,j)=>{
  const div=document.createElement('div'),input=document.createElement('input'),options=document.createElement('details'),summary=document.createElement('summary')
- div.className='profile'
+ div.className='profile';div.append(dragHandle(r,j))
  if(r.image){
   const im=new Image();im.width=im.height=17;im.alt=r.title
   im.src=A[glyph(r.image.replace(/\.png$/,''))]||A[r.image]||''
@@ -408,7 +466,7 @@ function card(stack,remote=false,fluid=false){
  let surface=outline+S.radius+'px;'+(plain?'':'background-color:'+S.Background+';background-image:linear-gradient(145deg,'+S.Highlight+','+S.Background+');')
  let links=S.rows.filter(r=>r.image)
  let icons=links.map(r=>{
-  let n=r.image==='logo.png'||r.title.toLowerCase()==='logo'?26:({Small:11,Normal:13,Large:18})[S.iconSize]
+  let n=r.image==='logo.png'||r.title.toLowerCase()==='logo'?26:({Small:13,Normal:18,Large:22})[S.iconSize]
   let mark=img(socialAsset(r.image),n,n,r.title)
   if(n!==26&&S.design!==3)mark='<span style="display:inline-block;vertical-align:middle;width:24px;height:24px;line-height:24px;border-radius:4px;'+['background:#eee','border:1px solid #111;background:#fff','background:#111'][S.design]+'">'+mark+'</span>'
   return '<span style="display:inline-block;vertical-align:middle;width:31px;height:31px;line-height:31px;font-size:0;text-align:center">'+link(r.link,mark)+'</span>'
