@@ -458,8 +458,11 @@ function card(stack,remote=false,fluid=false){
  let img=(k,w,h,alt='')=>'<img title="'+esc(alt)+'" alt="'+esc(alt)+'" src="'+src(k)+'" width="'+w+'" height="'+h+'" style="vertical-align:middle;border:0;width:'+w+'px;height:'+h+'px;font-size:10px">'
  let link=(u,t)=>u?'<a style="text-decoration:none;color:'+S.Links+'" href="'+esc(url(u))+'">'+t+'</a>':t
  let pic=S.show?link(S.photoLink,img(S.gif,S.portraitSize,Math.round(S.portraitSize*14/13))):''
- let line=t=>t?'<div><span style="display:inline-block;text-align:left;max-width:100%;'+(!stack?'min-width:151px;min-width:clamp(0px,(152px - 100%) * 151,151px);':'')+'">'+t+'</span></div>':''
- let bio=line('<span style="font-size:18px;line-height:21px;font-weight:700;letter-spacing:-0.3px">'+esc(S.full)+(S.verified?'&nbsp;'+img(S.badge,S.heading-2,S.heading-2):'')+'</span>')+line(esc(S.job))+'<div style="padding-top:11px">'+(S.company?line('<b style="font-weight:700">'+esc(S.company)+'</b>'):'')+(S.email?line(link('mailto:'+S.email,esc(S.email))):'')+(S.web?line(link(S.destination||(/^https?:[/][/]/i.test(S.web)?S.web:''),esc(S.web))):'')+(S.phone?line(link('tel:'+S.phone,esc(S.phone))):'')+S.rows.filter(r=>!r.image).map(r=>line(link(r.link,esc(r.title)))).join('')+'</div>'
+ let line=t=>t?'<div><span style="display:inline-block;text-align:left;max-width:100%;'+(!stack?'min-width:173px;min-width:clamp(0px,(174px - 100%) * 173,173px);':'')+'">'+t+'</span></div>':''
+ const words=S.full.trim().split(/\s+/)
+ const last=words.pop()
+ const name=S.verified?esc(words.join(' '))+(words.length?' ':'')+'<span style="display:inline-block;white-space:nowrap">'+esc(last)+'&nbsp;'+img(S.badge,S.heading-2,S.heading-2)+'</span>':esc(S.full)
+ let bio=line('<span style="font-size:18px;line-height:21px;font-weight:700;letter-spacing:-0.3px">'+name+'</span>')+line(esc(S.job))+'<div style="padding-top:11px">'+(S.company?line('<b style="font-weight:700">'+esc(S.company)+'</b>'):'')+(S.email?line(link('mailto:'+S.email,esc(S.email))):'')+(S.web?line(link(S.destination||(/^https?:[/][/]/i.test(S.web)?S.web:''),esc(S.web))):'')+(S.phone?line(link('tel:'+S.phone,esc(S.phone))):'')+S.rows.filter(r=>!r.image).map(r=>line(link(r.link,esc(r.title)))).join('')+'</div>'
  let plain=S.theme===2
  let outline='border:1px solid '+S.Border+';border-radius:'
  let trayStyle=outline+'9px;'+(plain?'':'background-color:'+S.IconBar+';')
@@ -475,7 +478,7 @@ function card(stack,remote=false,fluid=false){
  // The outer row reads right to left so its natural wrap order is portrait, bio, links.
  // Each column sets its own left-to-right text direction.
  const col=(body,w,more='')=>body?'<div dir="ltr" style="display:inline-block;vertical-align:middle;text-align:center;width:'+w+'px;max-width:100%;'+(fluid?'width:clamp('+w+'px,(385px - 100%) * 500 + '+w+'px,100%);':'')+more+'">'+body+'</div>':''
- const text='<div style="display:inline-block;text-align:center;width:151px;'+(fluid?'width:clamp(151px,(100% - 195px) * 300 + 151px,100%);':'')+'max-width:100%;font:500 14px/18px Arial,Helvetica,sans-serif;letter-spacing:-0.35px;color:'+S.Text+';overflow-wrap:anywhere;padding:38px 0 8px;padding-top:clamp(8px,(196px - 100%) * 38,38px);">'+bio+'</div>'
+ const text='<div style="display:inline-block;text-align:center;width:173px;'+(fluid?'width:clamp(173px,(100% - 195px) * 300 + 173px,100%);':'')+'max-width:100%;font:500 14px/18px Arial,Helvetica,sans-serif;letter-spacing:-0.35px;color:'+S.Text+';overflow-wrap:anywhere;padding:38px 0 8px;padding-top:clamp(8px,(196px - 100%) * 38,38px);">'+bio+'</div>'
  // Directional alignment uses the inner inline block for the wide layout.
  let left=col(rail,45,'text-align:center;')
  let center=col(text,195+(pic?0:144)+(rail?0:45))
