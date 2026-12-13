@@ -108,11 +108,10 @@ input,select{font-size:16px}
 .setting>:last-child{margin:0 0 0 auto}
 .setting input{appearance:none;border:0;background:#e2e5eb;padding:3px;width:32px;height:20px;border-radius:18px;cursor:pointer}
 .setting input:before{content:'';display:block;border-radius:50%;background:white;width:14px;height:14px}
-.setting input:checked,.cap,#panel2 button[aria-pressed=true]:after{background:linear-gradient(155deg,#16baff,#244aff)}
+.setting input:checked,#panel2 button[aria-pressed=true]:after{background:linear-gradient(155deg,#16baff,#244aff)}
 .setting input:checked:before{transform:translateX(12px)}
 .setting select{width:96px;background:#f1f3f6}
 .picker{position:relative;border-radius:12px;padding:20px 12px 14px;background:linear-gradient(160deg,#d6f2ff,#f7fcff 70%);border:1px solid #9bdcff;margin-top:14px}
-.cap{position:absolute;right:0;top:0;border-radius:0 11px 0 36px;width:34%;padding:6px;color:white;text-align:center;font-weight:bold;font-size:12px}
 #findIcon{margin:22px 0 18px;border-radius:15px;padding-left:32px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' stroke='%23596b81' fill='none'%3E%3Ccircle cx='7' cy='7' r='5.5'/%3E%3Cpath d='m11 11 4 4'/%3E%3C/svg%3E") no-repeat 10px center}
 #library{display:grid;grid-template-columns:repeat(auto-fill,36px);gap:9px;margin-bottom:22px}
 #library button,#designs button{position:relative;display:grid;place-items:center;margin:0;padding:0;border:1px solid transparent;border-radius:4px;width:36px}
@@ -193,7 +192,7 @@ input,select{font-size:16px}
 <label class="setting">Icon Animation<input type="checkbox" role="switch" id="pulse"></label>
 <div class="setting">Design<div id="designs"></div></div>
 <label class="setting">Icon Size<select id="iconSize"><option>Small</option><option>Normal</option><option>Large</option></select></label>
-<div class="picker"><div class="cap">FREE</div>Select Icons
+<div class="picker">Select Icons
 <input id="findIcon" type="search" placeholder="Search" aria-label="Search icons">
 <div id="library"></div><div id="items"></div>
 <button id=add>＋ Add icon</button><button id=textAdd>＋ Add text link</button>
@@ -514,20 +513,22 @@ for(const [i,title] of ['Soft','Outlined','Solid','Plain'].entries()){
  $('designs').append(b)
 }
 const removed=new Map()
-function brandRow(){
- return S.rows.find(r=>r.brand&&r.image)||S.rows.find(r=>r.image&&(r.image==='logo.png'||r.title.toLowerCase()==='logo'))
+// Older editable copies store the logo among the movable links.
+function separateBrand(){
+ const logo=S.rows.find(r=>r.brand&&r.image)||S.rows.find(r=>r.image==='logo.png')||S.rows.find(r=>r.image&&r.title.toLowerCase()==='logo')
+ S.brand=logo||null
+ if(logo)logo.brand=true
+ S.rows=S.rows.filter(r=>r!==logo&&!r.brand&&r.image!=='logo.png')
 }
+separateBrand()
+function brandRow(){return S.brand}
+function trayRows(){return S.brand?[S.brand,...S.rows]:S.rows}
 function ensureBrand(){
- let r=brandRow()
- if(!r){
-  r={title:'Logo',link:'',image:'logo.png',brand:true}
-  S.rows.unshift(r)
- }
- r.brand=true
- return r
+ return S.brand??={title:'Logo',link:'',image:'',brand:true}
 }
 function refreshBrand(){
  const r=brandRow()
+ $('brandUrl').disabled=!r
  $('brandSample').hidden=$('brandRemove').hidden=!r
  if(r)$('brandSample').src=A[r.image]||''
  else $('brandSample').removeAttribute('src')
@@ -541,20 +542,20 @@ $('brandFile').onchange=e=>{
  upload(e.target,im=>{ensureBrand().image=square(im);rows();paint()})
  e.target.value=''
 }
-$('brandRemove').onclick=()=>{S.rows.splice(S.rows.indexOf(brandRow()),1);rows();paint()}
+$('brandRemove').onclick=()=>{S.brand=null;rows();paint()}
 $('brandUrl').oninput=e=>{
- const r=ensureBrand();r.link=e.target.value.trim()
- rows();paint()
+ if(S.brand){S.brand.link=e.target.value.trim();paint()}
 }
 $('brandColor').oninput=e=>{S.brandColor=e.target.value;paint()}
 $('brandClear').onclick=()=>{S.brandColor='';paint()}
 function library(){
  $('library').replaceChildren()
  for(const title of catalog){
+  if(title==='Logo')continue
   const key=title.toLowerCase(),image=key+'.png'
   if(!key.includes($('findIcon').value.trim().toLowerCase()))continue
-  const index=key==='logo'?S.rows.indexOf(brandRow()):S.rows.findIndex(r=>r.image===image)
-  const b=tile(title,A[key==='logo'?(brandRow()?.image||image):glyph(key)],()=>{
+  const index=S.rows.findIndex(r=>r.image===image)
+  const b=tile(title,A[glyph(key)],()=>{
    if(index>=0)removed.set(key,S.rows.splice(index,1)[0])
    else S.rows.push(removed.get(key)||{title,image,link:''})
    rows();paint()
@@ -637,7 +638,7 @@ function rows(){
  div.append(edit);$('items').append(div,options)
  field(options,r,'title',r.image?'Icon label':'Text link','text',[],()=>{input.placeholder=r.title+' URL';input.setAttribute('aria-label',input.placeholder);paint()})
  if(r.image){
- field(options,r,'image','Icon','select',[...new Set([...catalog.map(n=>n.toLowerCase()+'.png'),...Object.keys(A).filter(k=>k.endsWith('.png')&&!k.startsWith('social-'))])],()=>{rows();paint()})
+ field(options,r,'image','Icon','select',[...new Set([...catalog.filter(n=>n!=='Logo').map(n=>n.toLowerCase()+'.png'),...Object.keys(A).filter(k=>k.endsWith('.png')&&k!=='logo.png'&&k!==S.brand?.image&&!k.startsWith('social-'))])],()=>{rows();paint()})
  field(options,r,'upload','Upload logo or icon','file',[],im=>{r.image=square(im);rows();paint()})}
  for(let [label,d] of [['↑',-1],['↓',1],['Remove',0]]){
  let b=document.createElement('button');b.textContent=label;b.disabled=j+d<0||j+d>=S.rows.length
@@ -658,7 +659,7 @@ Array.from($('themes').children).forEach((button,i)=>button.onclick=()=>{
  paint()
 })
 function themed(k){return S.theme&&/^(web|instagram|linkedin|youtube)\.png$/.test(k)?k.replace('.png','-ink.png'):k}
-function used(){return [...new Set([S.show&&S.gif,S.verified&&S.badge,...S.rows.map(r=>socialAsset(r.image))].filter(Boolean))]}
+function used(){return [...new Set([S.show&&S.gif,S.verified&&S.badge,...trayRows().map(r=>socialAsset(r.image))].filter(Boolean))]}
 function card(stack,remote=false,fluid=false){
  let src=k=>remote?esc(assetURL(k)):A[k]
  let img=(k,w,h,alt='')=>'<img title="'+esc(alt)+'" alt="'+esc(alt)+'" src="'+src(k)+'" width="'+w+'" height="'+h+'" style="vertical-align:middle;border:0;width:'+w+'px;height:'+h+'px;font-size:10px">'
@@ -686,9 +687,9 @@ function card(stack,remote=false,fluid=false){
  let outline='border:1px solid '+S.Border+';border-radius:'
  let trayStyle=outline+'9px;'+(plain?'':'background-color:'+S.IconBar+';')
  let surface=outline+S.radius+'px;'+(plain?'':'background-color:'+S.Background+';background-image:linear-gradient(145deg,'+S.Highlight+','+S.Background+');')
- let links=S.rows.filter(r=>r.image)
+ let links=trayRows().filter(r=>r.image)
  let icons=links.map(r=>{
-  let n=r===brandRow()||r.image==='logo.png'||r.title.toLowerCase()==='logo'?26:({Small:13,Normal:18,Large:22})[S.iconSize]
+  let n=r===brandRow()?26:({Small:13,Normal:18,Large:22})[S.iconSize]
   let mark=img(socialAsset(r.image),n,n,r.title)
   if(r===brandRow()&&S.brandColor)mark='<span style="display:inline-block;vertical-align:middle;background-color:'+S.brandColor+';border-radius:6px;padding:2px;line-height:0">'+mark+'</span>'
   if(n!==26&&S.design!==3)mark='<span style="display:inline-block;vertical-align:middle;width:24px;height:24px;line-height:24px;border-radius:4px;'+['background:#eee','border:1px solid #111;background:#fff','background:#111'][S.design]+'">'+mark+'</span>'
@@ -785,7 +786,7 @@ $('backup').onclick=()=>{
  root.querySelector('#syncStatus').textContent=''
  root.querySelector('#auto').removeAttribute('checked')
  for(let id of ['preview','library','designs','downloads','visibilityOptions','contact','items','styleFields','motion'])root.querySelector('#'+id).replaceChildren()
- let state={...S,host:$('host').value,assets:Object.fromEntries(Object.entries(A).filter(([k])=>!k.startsWith('social-')&&(!k.endsWith('.gif')||k===S.gif)))}
+ let state={...S,brand:undefined,rows:trayRows(),host:$('host').value,assets:Object.fromEntries(Object.entries(A).filter(([k])=>!k.startsWith('social-')&&(!k.endsWith('.gif')||k===S.gif)))}
  root.querySelector('#project').textContent=JSON.stringify(state).replaceAll('<','\\u003c')
  file('my-signature-studio.html','<!doctype html>'+root.outerHTML)
 }
@@ -801,7 +802,7 @@ $('restore').onchange=async e=>{
   const im=new Image();im.src=data.source;await im.decode()
   clearTimeout(timer);original=im
   Object.assign(A,Object.fromEntries(images))
-  readInfo(data);contactUI();preferences(data);removed.clear();S.rows=restored;S.source=data.source;S.gif=data.gif;S.sample=!!data.sample
+  readInfo(data);contactUI();preferences(data);removed.clear();S.rows=restored;separateBrand();S.source=data.source;S.gif=data.gif;S.sample=!!data.sample
   if(allowed.test(data.badge))S.badge=data.badge
   S.theme=[0,1,2].includes(data.theme)?data.theme:0
   for(let i of document.querySelectorAll('#visibilityOptions input,#motion input,#styleFields input,#styleFields select,#layout')){
