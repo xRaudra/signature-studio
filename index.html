@@ -133,9 +133,35 @@ input,select{font-size:16px}
 .dragging .grip{cursor:grabbing;color:#175aff}
 .beforeDrop{box-shadow:0 -3px #207bff}
 .afterDrop{box-shadow:0 3px #207bff}
+#contact{display:block;container-type:inline-size}
+#contact .subsocial{margin:26px 0 16px}
+#contact .subsocial:first-child{margin-top:0}
+.infoRow,.infoInputs,.formatTools,#otherLinks{display:flex;align-items:flex-end;gap:10px}
+.infoRow{position:relative;margin-bottom:12px}
+.infoInputs,#contact label{flex:1;min-width:0;margin:0;color:#141e33}
+.infoInputs label:first-child:not(:only-child){flex:.62}
+#contact input[type=text],#contact select,#contact>button{border-radius:13px;font-size:13px}
+#contact>button{padding:0 13px;margin:6px 5px 0 0;box-shadow:0 5px 14px #18254709}
+.formatTools{align-items:center;gap:3px;height:36px}
+.formatTools button{display:grid;place-items:center;background:transparent;font-size:15px;width:25px;padding:0;border:0;margin:0}
+.formatTools button:hover{background:#edf5ff}
+.formatTools [aria-pressed=true]>*{background:#18243a;color:white;border-radius:5px;width:18px;line-height:18px}
+.formatTools .trash{position:absolute;right:0;top:-7px;color:#ea424e}
+.formatTools input[type=color]{width:24px;padding:0 3px;margin:0;border:0;cursor:pointer}
+.formatTools input::-webkit-color-swatch-wrapper{padding:9px 0}
+.formatTools input::-webkit-color-swatch{border:1px solid #0002;border-radius:3px}
+.formatTools select{width:82px;margin:0 0 0 5px;padding-inline:7px}
+#contact .infoInputs select{display:block;border:0;height:20px;margin:0;padding:0;width:100%;border-radius:0}
+#otherLinks{margin:20px 0 4px}
+@container (max-width:380px){
+ .infoRow{flex-direction:column;gap:2px}
+ .infoInputs{width:100%}
+ #otherLinks{display:block}
+ #otherLinks label{margin-top:12px}
+}
 </style>
 <main><article><div class="rail"><div class="brand"><b>ϟ</b><div>Signature<small>STUDIO</small></div><a class="jump" href="#mailView">Preview ↓</a></div><nav id="steps" role="tablist" aria-label="Signature steps"><button role="tab" id="step0" aria-controls="panel0"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M6 15q3-4 6 0 M9 8a2 2 0 1 0 .01 0 M15 9h3m-3 4h3"/></svg>Contact details</button><button role="tab" id="step1" aria-controls="panel1"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M3 17l6-6 4 4 3-3 5 5 M15 8h1"/></svg>Portrait & motion</button><button role="tab" id="step2" aria-controls="panel2"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11l8-5M8 13l8 5M5 9a3 3 0 1 0 .01 0M18 2a3 3 0 1 0 .01 0M18 16a3 3 0 1 0 .01 0"/></svg>Social</button><button role="tab" id="step3" aria-controls="panel3"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h8m4 0h4M4 17h4m4 0h8 M12 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0 M8 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg>Style & badge</button><button role="tab" id="step4" aria-controls="panel4"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8h12v13H8z M4 16V3h12"/></svg>Publish & copy</button></nav></div>
-<div id="fields"><section role="tabpanel" id="panel0" aria-labelledby="step0" hidden><div class="contactHead"><h2 class="heading"><i><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M6 15q3-4 6 0 M9 8a2 2 0 1 0 .01 0 M15 9h3m-3 4h3"/></svg></i>Contact details</h2><div id="visibilityOptions"></div></div><div id=contact></div></section><section role="tabpanel" id="panel1" aria-labelledby="step1" hidden><h2 class="heading"><i><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M3 17l6-6 4 4 3-3 5 5 M15 8h1"/></svg></i>Portrait & motion</h2><div class="photoBox"><img id="portraitSample" alt="Current portrait"></div><label>Replace photo<input id=photo type=file accept="image/png,image/jpeg,image/webp"></label><div id=motion></div><button id=rebuild>Apply six-bar mask</button><button id=gif>Download GIF</button><p id=note></p></section><section role="tabpanel" id="panel2" aria-labelledby="step2" hidden><h2 class="heading"><i><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11l8-5M8 13l8 5M5 9a3 3 0 1 0 .01 0M18 2a3 3 0 1 0 .01 0M18 16a3 3 0 1 0 .01 0"/></svg></i>Add Social Profiles</h2>
+<div id="fields"><section role="tabpanel" id="panel0" aria-labelledby="step0" hidden><div class="contactHead"><h2 class="heading"><i><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M6 15q3-4 6 0 M9 8a2 2 0 1 0 .01 0 M15 9h3m-3 4h3"/></svg></i>Add Contact Details</h2><div id="visibilityOptions"></div></div><div id=contact></div></section><section role="tabpanel" id="panel1" aria-labelledby="step1" hidden><h2 class="heading"><i><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M3 17l6-6 4 4 3-3 5 5 M15 8h1"/></svg></i>Portrait & motion</h2><div class="photoBox"><img id="portraitSample" alt="Current portrait"></div><label>Replace photo<input id=photo type=file accept="image/png,image/jpeg,image/webp"></label><div id=motion></div><button id=rebuild>Apply six-bar mask</button><button id=gif>Download GIF</button><p id=note></p></section><section role="tabpanel" id="panel2" aria-labelledby="step2" hidden><h2 class="heading"><i><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11l8-5M8 13l8 5M5 9a3 3 0 1 0 .01 0M18 2a3 3 0 1 0 .01 0M18 16a3 3 0 1 0 .01 0"/></svg></i>Add Social Profiles</h2>
 <div class="subsocial"><i id="socialMark"></i>Social Icons</div>
 <label class="setting">Verified Badge <img id="badgeSample" width="16" height="16" alt=""><input type="checkbox" role="switch" id="socialBadge"></label>
 <label class="setting">Icon Animation<input type="checkbox" role="switch" id="pulse"></label>
@@ -274,7 +300,84 @@ function field(parent,obj,key,label,type='text',options=[],fn=paint){
 }
 function upload(i,fn){let f=i.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{let im=new Image();im.onload=()=>fn(im);im.onerror=()=>alert('Choose a valid image.');im.src=r.result};r.readAsDataURL(f)}
 function square(im){let c=document.createElement('canvas');c.width=c.height=144;let s=144/Math.max(im.width,im.height);c.getContext('2d').drawImage(im,(144-im.width*s)/2,(144-im.height*s)/2,im.width*s,im.height*s);let key='icon-'+Date.now()+'.png';A[key]=c.toDataURL();scheduleImage(key);return key}
-for(let [k,l] of Object.entries({full:'Full name',job:'Designation',company:'Company',email:'Email address',web:'Website label',destination:'Website link (https://…)',phone:'Phone',photoLink:'Portrait link'}))field($('contact'),S,k,l)
+const titles={full:'Full Name',job:'Title / Subtitle',company:'Company Name',email:'Email',phone:'Phone',web:'Website'}
+const channels=['email','phone','web']
+function readInfo(data){
+ for(const k of [...Object.keys(titles),'destination','photoLink'])S[k]=String(data[k]??'')
+ const saved=Array.isArray(data.info)?data.info:[]
+ function clean(k,r={}){
+  return {key:k,title:String(r.title??''),value:String(r.value??''),kind:['Email','Phone','Website','Text'].includes(r.kind)?r.kind:'Text',
+   bold:typeof r.bold==='boolean'?r.bold:['company','full'].includes(k),italic:!!r.italic,
+   color:/^#[0-9a-f]{6}$/i.test(r.color)?r.color:'',size:['Small','Large'].includes(r.size)?r.size:'Normal',
+   removed:channels.includes(k)&&!!r.removed}
+ }
+ S.info=Object.keys(titles).map(k=>clean(k,saved.find(r=>r?.key===k)))
+ for(const r of saved)if(['personal','extra'].includes(r?.key))S.info.push(clean(r.key,r))
+}
+function contactUI(){
+ const root=$('contact')
+ root.innerHTML='<div class="subsocial"><i></i>Personal Information</div><div id="personalRows"></div><button id="moreText">＋ Add Text Field</button><div class="subsocial"><i></i>Contact Info</div><div id="contactRows"></div><button id="moreContact">＋ Add New</button><div id="otherLinks"></div>'
+ const symbols=['<circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3.5"/><path d="M5 19q7-10 14 0"/>','<path d="M4 3h4l2 5-3 2q2 5 7 7l2-3 5 2v4q-1 3-7 1Q4 17 2 7q0-4 2-4Z"/>']
+ root.querySelectorAll('.subsocial i').forEach((el,n)=>el.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">'+symbols[n]+'</svg>')
+ function add(key){
+  const r={key,title:'',value:'',kind:'Text',bold:false,italic:false,color:'',size:'Normal'}
+  S.info.push(r);contactUI();paint()
+  $(key==='personal'?'personalRows':'contactRows').lastElementChild.querySelector('input').focus()
+ }
+ $('moreText').onclick=()=>add('personal')
+ $('moreContact').onclick=()=>add('extra')
+ for(const r of S.info){
+  const k=r.key,custom=k==='personal'||k==='extra',contact=channels.includes(k)||k==='extra'
+  const label=titles[k]||(contact?'Value':'Text')
+  if(r.removed){
+   const restore=document.createElement('button');restore.textContent='＋ '+label
+   restore.onclick=()=>{r.removed=false;contactUI();paint()}
+   $('moreContact').after(restore);continue
+  }
+  const row=document.createElement('div'),inputs=document.createElement('div'),tools=document.createElement('div')
+  row.className='infoRow';inputs.className='infoInputs';tools.className='formatTools'
+  $(contact?'contactRows':'personalRows').append(row);row.append(inputs,tools)
+  if(contact){
+   field(inputs,r,'title','Title')
+   inputs.querySelector('input').placeholder='Title'
+  }
+  field(inputs,custom?r:S,custom?'value':k,label)
+  inputs.lastChild.querySelector('input').placeholder=label
+  if(k==='extra'){
+   const kind=document.createElement('select')
+   kind.setAttribute('aria-label','Contact type')
+   for(const type of ['Text','Email','Phone','Website'])kind.add(new Option(type,type))
+   kind.value=r.kind;kind.onchange=()=>{r.kind=kind.value;paint()}
+   inputs.lastChild.firstChild.replaceWith(kind)
+  }
+  function control(title,caption,fn){
+   const b=document.createElement('button');b.title=title+' '+label;b.setAttribute('aria-label',b.title)
+   b.innerHTML=caption;b.onclick=fn;tools.append(b);return b
+  }
+  for(const [key,caption] of [['italic','<em>I</em>'],['bold','<b>B</b>']]){
+   const b=control(key,caption,()=>{r[key]=!r[key];b.setAttribute('aria-pressed',r[key]);paint()})
+   b.setAttribute('aria-pressed',r[key])
+  }
+  const color=document.createElement('input');color.type='color';color.title=label+' color';color.setAttribute('aria-label',color.title)
+  color.oninput=()=>{r.color=color.value;paint()}
+  color.onkeydown=e=>{if(e.key==='Delete'||e.key==='Backspace'){r.color='';paint()}}
+  const size=document.createElement('select');size.setAttribute('aria-label',label+' size')
+  for(const v of ['Small','Normal','Large'])size.add(new Option(v,v))
+  size.value=r.size;size.onchange=()=>{r.size=size.value;paint()}
+  tools.append(color,size)
+  if(custom||contact){
+   const del=control('Remove','<svg width="15" height="15" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>',()=>{
+    if(custom)S.info.splice(S.info.indexOf(r),1)
+    else {r.removed=true;S[k]='';r.title='';if(k==='web')S.destination=''}
+    contactUI();paint()
+   });del.className='trash'
+  }
+ }
+ if(!S.info.find(r=>r.key==='web').removed)field($('otherLinks'),S,'destination','Website link (https://…)')
+ field($('otherLinks'),S,'photoLink','Portrait link')
+}
+readInfo(S);contactUI()
+
 for(let [k,l] of [['verified','Show verified badge'],['show','Show portrait']])field($('visibilityOptions'),S,k,l,'checkbox')
 for(let k of ['Background','Highlight','Border','Text','Links','IconBar'])field($('styleFields'),S,k,k,'color')
 const localUploads=false
@@ -482,7 +585,20 @@ function card(stack,remote=false,fluid=false){
  const words=S.full.trim().split(/\s+/)
  const last=words.pop()
  const name=S.verified?esc(words.join(' '))+(words.length?' ':'')+'<span style="display:inline-block;white-space:nowrap">'+esc(last)+'&nbsp;'+img(S.badge,S.heading-2,S.heading-2)+'</span>':esc(S.full)
- let bio=line('<span style="font-size:18px;line-height:21px;font-weight:700;letter-spacing:-0.3px">'+name+'</span>')+line(esc(S.job))+'<div style="padding-top:11px">'+(S.company?line('<b style="font-weight:700">'+esc(S.company)+'</b>'):'')+(S.email?line(link('mailto:'+S.email,esc(S.email))):'')+(S.web?line(link(S.destination||(/^https?:[/][/]/i.test(S.web)?S.web:''),esc(S.web))):'')+(S.phone?line(link('tel:'+S.phone,esc(S.phone))):'')+S.rows.filter(r=>!r.image).map(r=>line(link(r.link,esc(r.title)))).join('')+'</div>'
+ function infoLine(r){
+  const k=r.key,v=k==='extra'||k==='personal'?r.value:S[k]
+  if(r.removed||(!v&&k!=='full'))return ''
+  const kind=k==='extra'?r.kind:titles[k]
+  const dest=kind==='Email'?'mailto:'+v:kind==='Phone'?'tel:'+v:k==='web'?S.destination||(/^https?:[/][/]/i.test(v)?v:''):kind==='Website'?v:''
+  const val=k==='full'?name:esc(v)
+  const size=(k==='full'?18:14)+(r.size==='Large'?2:r.size==='Small'?-2:0)
+  const style='font-size:'+size+'px;line-height:'+(size+(k==='full'?3:4))+'px;font-weight:'+(r.bold?700:400)+';'+(r.italic?'font-style:italic;':'')+(r.color?'color:'+r.color+';':'')+(k==='full'?'letter-spacing:-0.3px;':'')
+  const content=dest?link(dest,r.color?'<span style="color:'+r.color+'">'+val+'</span>':val):val
+  return line('<span style="'+style+'">'+(r.title?esc(r.title)+' ':'')+content+'</span>')
+ }
+ const group=keys=>S.info.filter(r=>keys.includes(r.key)).map(infoLine).join('')
+ let bio=group(['full','job'])+'<div style="padding-top:11px">'+group(['company','personal'])+group(['email','web','phone','extra'])+S.rows.filter(r=>!r.image).map(r=>line(link(r.link,esc(r.title)))).join('')+'</div>'
+
  let plain=S.theme===2
  let outline='border:1px solid '+S.Border+';border-radius:'
  let trayStyle=outline+'9px;'+(plain?'':'background-color:'+S.IconBar+';')
@@ -509,6 +625,12 @@ function card(stack,remote=false,fluid=false){
 }
 function invalidate(){revision++;$('guide').textContent='Use Publish & copy for Gmail. The preview contains local images.';$('copy').disabled=$('htmlFile').disabled=true;$('feedback').textContent='Check images after uploading.'}
 function paint(){
+ const visible=S.info.filter(r=>!r.removed)
+ document.querySelectorAll('.formatTools input').forEach((el,i)=>{
+  const r=visible[i]
+  el.value=r.color||(['email','phone'].includes(r.key)||['Phone','Email','Website'].includes(r.kind)||r.key==='web'&&S.destination?S.Links:S.Text)
+ })
+
  $('socialBadge').checked=S.verified
  $('badgeSample').src=A[S.badge]
  Array.from($('designs').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===S.design))
@@ -592,10 +714,10 @@ $('restore').onchange=async e=>{
   const im=new Image();im.src=data.source;await im.decode()
   clearTimeout(timer);original=im
   Object.assign(A,Object.fromEntries(images))
-  preferences(data);removed.clear();S.rows=restored;S.source=data.source;S.gif=data.gif;S.sample=!!data.sample
+  readInfo(data);contactUI();preferences(data);removed.clear();S.rows=restored;S.source=data.source;S.gif=data.gif;S.sample=!!data.sample
   if(allowed.test(data.badge))S.badge=data.badge
   S.theme=[0,1,2].includes(data.theme)?data.theme:0
-  for(let i of document.querySelectorAll('#contact input,#visibilityOptions input,#motion input,#styleFields input,#styleFields select,#layout')){
+  for(let i of document.querySelectorAll('#visibilityOptions input,#motion input,#styleFields input,#styleFields select,#layout')){
     if(typeof data[i.id]!==typeof S[i.id])continue
     if(i.type==='checkbox')i.checked=S[i.id]=data[i.id]
     else {i.value=data[i.id];if(i.tagName==='SELECT'&&!i.value){i.value=S[i.id];continue}
