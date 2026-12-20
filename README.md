@@ -15,8 +15,8 @@ The public editor never holds GitHub credentials. Automatic publishing is availa
 1. Install [Python 3](https://www.python.org/downloads/) and [GitHub CLI](https://cli.github.com/). Run `gh auth login` with an account that can write to xRaudra/portfolio-website.
 2. Extract the downloaded ZIP. In that folder, open a terminal and run `py auto_upload.py` on Windows or `python3 auto_upload.py` on macOS or Linux. Keep the terminal open.
 3. In the browser tab it opens, restore your saved editable copy if desired. Expand **Automatic image uploads** and enable the checkbox before changing images.
-4. After five seconds without changes, the launcher publishes newly generated GIFs, icons and badges to the public portfolio repository under media/signature-assets. It never replaces existing files. Changing animation or crop generates a new public GIF. Each upload creates a Git commit and triggers the portfolio deployment. Uncheck to cancel pending changes. Already uploaded versions can remain in Git history.
-5. Once Vercel serves the new files, copy the signature again and replace it in Gmail. New filenames protect older emails and avoid stale image caches. Stop the launcher with Ctrl+C.
+4. After five seconds without changes, the launcher publishes newly generated GIFs, icons and badges to the public portfolio repository under media/signature-assets. The original filename is reused with a .gif or .png extension. Special characters are normalized and reserved names are prefixed with custom-. Matching files are replaced, which can change older signatures. Rename your source to keep a separate version. Each changed upload creates a Git commit and triggers the portfolio deployment. Uncheck to cancel pending changes. Already uploaded versions can remain in Git history.
+5. Once Vercel serves the new files, copy the signature again and replace it in Gmail. Updated URLs include a content version to help refresh cached images. Stop the launcher with Ctrl+C.
 
 The local launcher uses the installed GitHub CLI. Never paste access tokens into the studio or commit personalized editable copies, which contain your original photo and contact details.
 

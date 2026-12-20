@@ -1,6 +1,7 @@
 """Run Signature Studio locally with optional uploads via the signed-in GitHub CLI."""
 import base64
 import json
+from urllib.parse import quote
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 import re
@@ -11,7 +12,7 @@ REPO = "xRaudra/portfolio-website"
 FOLDER = "media/signature-assets"
 
 def publish(name, content):
-    if not re.fullmatch(r"(?:icon-[0-9]{13}\.png|portrait-[0-9]{13}\.gif)", name):
+    if not re.fullmatch(r"[\w-][\w. ()-]{0,59}\.(?:png|gif)", name):
         raise ValueError("Unexpected image name")
     raw = base64.b64decode(content, validate=True)
     if name.endswith(".png"):
@@ -19,9 +20,26 @@ def publish(name, content):
             raise ValueError("Expected a generated square PNG")
     elif not raw.startswith((b"GIF87a", b"GIF89a")) or raw[6:10] not in (bytes.fromhex("8601a401"),bytes.fromhex("82008c00")):
         raise ValueError("Expected a generated portrait GIF")
-    # Omitting sha ensures GitHub will never replace an existing file.
-    subprocess.run(["gh", "api", "--silent", "--method", "PUT", f"repos/{REPO}/contents/{FOLDER}/{name}", "--input", "-"],
-        input=json.dumps(dict(message="Add signature asset "+name,branch="main",content=content)).encode(),check=True,timeout=60)
+    if name.startswith("social-") or name in {
+        "badge.png", "logo.png", "studio-x.png", "spixelx.png", "portrait.gif",
+        "portrait-six.gif", "portrait-saurabh.gif",
+    } or re.fullmatch(r"(web|instagram|linkedin|youtube)(-ink)?[.]png", name):
+        raise ValueError("Reserved studio asset")
+    path = f"repos/{REPO}/contents/{FOLDER}/{quote(name)}"
+    payload = dict(message="Update signature asset "+name, branch="main", content=content)
+    result = subprocess.run(["gh", "api", path+"?ref=main"], capture_output=True, timeout=60)
+    if result.returncode == 0:
+        current = json.loads(result.stdout)
+        if current.get("type") != "file":
+            raise ValueError("Expected a file")
+        if current.get("content") and base64.b64decode(current["content"]) == raw:
+            return
+        payload["sha"] = current["sha"]
+    elif b"HTTP 404" not in result.stderr:
+        result.check_returncode()
+    subprocess.run(["gh", "api", "--silent", "--method", "PUT", path, "--input", "-"],
+        input=json.dumps(payload).encode(), check=True, timeout=60)
+
 
 class Handler(BaseHTTPRequestHandler):
     def reply(self, code, body, mime="text/plain"):
